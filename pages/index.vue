@@ -1,13 +1,9 @@
 <template>
   <div class="blog-page">
-    <!-- Hero -->
-    <section class="hero">
-      <h1 class="hero-title">Блог</h1>
-      <p class="hero-subtitle">Полезные статьи и кейсы от команды QTIM</p>
-    </section>
+
     <!-- Posts Grid -->
     <div v-if="status === 'pending'">Загрузка...</div>
-    <div v-else-if="status === 'error'">Ошибка:{{ error }} </div>
+    <div v-else-if="status === 'error'">Ошибка: {{ error }} </div>
     <section 
     v-else
     class="posts-grid">
@@ -32,7 +28,7 @@ import { usePosts } from '~/composables/usePosts'
 const page = ref(1)
 const limit = 6 // макет показывает 6 статей на странице
 const { fetchAllPosts } = usePosts()
-const { data: allPosts, status, refresh, error } = useLazyAsyncData('posts', () =>
+const { data: allPosts, status, refresh, error } = await useLazyAsyncData('posts', () =>
   fetchAllPosts())
 
 const paginatedPosts = computed(() => {

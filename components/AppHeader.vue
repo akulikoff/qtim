@@ -5,8 +5,8 @@
 
       <div class="nav-and-buttons">
         <nav class="nav">
-          <NuxtLink to="/works" class="nav-link">Works</NuxtLink>
-          <NuxtLink to="/about" class="nav-link">About</NuxtLink>
+          <span  class="nav-link">Works</span>
+          <span class="nav-link">About</span>
         </nav>
 
         <div class="header-buttons">
@@ -15,9 +15,9 @@
             
           </button>
 
-          <NuxtLink to="/contact" class="cta-button">
+          <button class="cta-button">
             Let's work
-          </NuxtLink>
+          </button>
         </div>
       </div>
     </div>
