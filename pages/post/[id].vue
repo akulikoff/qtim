@@ -5,7 +5,7 @@ import { usePosts } from '~/composables/usePosts'
 const route = useRoute()
 const id = route.params.id
 const { fetchPostById } = usePosts()
-const { data: post } = await useLazyAsyncData(`post-${id}`, () =>
+const { data: post } = useLazyAsyncData(`post-${id}`, () =>
  fetchPostById(id)
 )
 

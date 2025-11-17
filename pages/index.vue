@@ -26,9 +26,9 @@
 <script setup lang="ts">
 import { usePosts } from '~/composables/usePosts'
 const page = ref(1)
-const limit = 6 // макет показывает 6 статей на странице
+const limit = 8 // макет показывает 8 статей на странице
 const { fetchAllPosts } = usePosts()
-const { data: allPosts, status, refresh, error } = await useLazyAsyncData('posts', () =>
+const { data: allPosts, status, refresh, error } =  useLazyAsyncData('posts', () =>
   fetchAllPosts())
 
 const paginatedPosts = computed(() => {
@@ -69,9 +69,23 @@ const totalPages = computed(() => {
 
 .posts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
   gap: 40px;
   margin-bottom: 60px;
+}
+
+@media (max-width: 1200px) {
+  .posts-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 968px) {
+  .posts-grid {
+    grid-template-columns: repeat(2, 1fr);
+    
+  }
 }
 
 @media (max-width: 768px) {

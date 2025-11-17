@@ -17,56 +17,66 @@ const formattedDate = computed(() => {
 </script>
 
 <template>
-  <article class="post-card">
-    <time class="post-date">{{ formattedDate }}</time>
-    <h2 class="post-title">{{ post.title }}</h2>
-    <p class="post-excerpt">{{ post.description.substring(0, 150) }}...</p>
-    <NuxtLink :to="`/post/${post.id}`" class="post-link">Читать</NuxtLink>
-  </article>
+  <NuxtLink :to="`/post/${post.id}`" class="post-card">
+    <div class="post-image">
+      <img :src="post.image" :alt="post.title" />
+    </div>
+    <div class="post-content">
+      <h2 class="post-title">{{ post.title }}</h2>
+      <span class="post-link">Read more</span>
+    </div>
+  </NuxtLink>
 </template>
 
 <style scoped>
 .post-card {
-  padding: 24px;
-  border: 1px solid #E5E5E5;
-  border-radius: 8px;
-  background: #FFFFFF;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #111111;
+  transition: transform 0.2s;
 }
 
-.post-date {
-  color: #111;
-  opacity: 0.6;
-  font-size: 14px;
-  margin-bottom: 8px;
-  display: block;
+.post-card:hover {
+  transform: translateY(-4px);
+}
+
+.post-image {
+  width: 280px;
+  height: 280px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background-color: #F5F5F5;
+}
+
+.post-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .post-title {
-  font-size: 24px;
-  font-weight: 700;
-  margin: 8px 0 12px 0;
-  color: #111;
-  line-height: 1.3;
-}
-
-.post-excerpt {
-  color: #111;
-  opacity: 0.8;
-  font-size: 16px;
-  margin: 12px 0 16px 0;
-  line-height: 1.6;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #111111;
+  margin: 0;
 }
 
 .post-link {
-  color: #007BFF;
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-block;
-  transition: color 0.3s ease;
+  color: #C9A8F3;
+  font-size: 16px;
+  font-weight: 400;
+  transition: opacity 0.2s;
 }
 
-.post-link:hover {
-  color: #0056b3;
+.post-card:hover .post-link {
+  opacity: 0.8;
 }
 </style>
