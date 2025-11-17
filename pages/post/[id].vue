@@ -3,15 +3,11 @@ import { usePosts } from '~/composables/usePosts'
 
 
 const route = useRoute()
-const id = route.params.id as string
+const id = route.params.id
 const { fetchPostById } = usePosts()
-const { data: post } = await useLazyAsyncData(`post-${id}`, () =>
+const { data: post } = useLazyAsyncData(`post-${id}`, () =>
  fetchPostById(id)
 )
-
-if (!post.value) {
-  throw createError({ statusCode: 404, statusMessage: 'Статья не найдена' })
-}
 
 const formattedDate = computed(() => {
   if (!post.value?.createdAt) {
@@ -31,7 +27,7 @@ const formattedDate = computed(() => {
     <NuxtLink to="/" class="back-link">← Назад к блогу</NuxtLink>
     <time class="post-date">{{ formattedDate }}</time>
     <h1 class="post-title">{{ post?.title }}</h1>
-    <div class="post-body">{{ post?.description }}</div>
+    <div v-if="post?.description" class="post-body">{{ post.description }}</div>
   </div>
 </template>
 

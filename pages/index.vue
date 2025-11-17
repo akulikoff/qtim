@@ -5,9 +5,12 @@
       <h1 class="hero-title">Блог</h1>
       <p class="hero-subtitle">Полезные статьи и кейсы от команды QTIM</p>
     </section>
-
     <!-- Posts Grid -->
-    <section class="posts-grid">
+    <div v-if="status === 'pending'">Загрузка...</div>
+    <div v-else-if="status === 'error'">Ошибка:{{ error }} </div>
+    <section 
+    v-else
+    class="posts-grid">
       <BlogPostCard
         v-for="post in paginatedPosts"
         :key="post.id"
@@ -29,7 +32,7 @@ import { usePosts } from '~/composables/usePosts'
 const page = ref(1)
 const limit = 6 // макет показывает 6 статей на странице
 const { fetchAllPosts } = usePosts()
-const {  data: allPosts } = await useLazyAsyncData('posts', () =>
+const { data: allPosts, status, refresh, error } = useLazyAsyncData('posts', () =>
   fetchAllPosts())
 
 const paginatedPosts = computed(() => {

@@ -1,24 +1,13 @@
 <template>
   <div class="layout">
-    <header class="header">
-      <div class="container">
-        <NuxtLink to="/" class="logo">QTIM</NuxtLink>
-        <nav>
-          <NuxtLink to="/#blog" class="nav-link">Блог</NuxtLink>
-        </nav>
-      </div>
-    </header>
+<AppHeader />
+    
 
     <main class="main">
       <slot />
     </main>
 
-    <footer class="footer">
-      <div class="container">
-        <div class="logo">QTIM</div>
-        <div class="copyright">© 2024 QTIM</div>
-      </div>
-    </footer>
+<AppFooter />
   </div>
 </template>
 
