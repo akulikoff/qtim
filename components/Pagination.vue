@@ -1,16 +1,5 @@
 <template>
   <div class="pagination">
-    <button
-      :disabled="currentPage === 1"
-      @click="changePage(currentPage - 1)"
-      class="pagination-btn"
-      aria-label="Предыдущая страница"
-    >
-      <svg class="arrow-icon" viewBox="0 0 24 24" width="16" height="16">
-        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor" />
-      </svg>
-    </button>
-
     <div class="pagination-pages">
       <button
         v-for="p in visiblePages"

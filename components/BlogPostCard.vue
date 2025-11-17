@@ -19,7 +19,7 @@ const formattedDate = computed(() => {
 <template>
   <NuxtLink :to="`/post/${post.id}`" class="post-card">
     <div class="post-image">
-      <img :src="post.image" :alt="post.title" />
+      <NuxtImg :src="post.image" :alt="post.title" />
     </div>
     <div class="post-content">
       <h2 class="post-title">{{ post.title }}</h2>
@@ -67,16 +67,21 @@ const formattedDate = computed(() => {
   line-height: 1.4;
   color: #111111;
   margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .post-link {
   color: #C9A8F3;
   font-size: 16px;
   font-weight: 400;
+  opacity: 0;
   transition: opacity 0.2s;
 }
 
 .post-card:hover .post-link {
-  opacity: 0.8;
+  opacity: 1;
 }
 </style>

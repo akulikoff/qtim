@@ -15,11 +15,13 @@
     </section>
 
     <!-- Pagination -->
+     <div class="pagination">
     <Pagination
       :current-page="page"
       :total-pages="totalPages"
       @page-change="page = $event"
     />
+  </div>
   </div>
 </template>
 
@@ -73,6 +75,12 @@ const totalPages = computed(() => {
   justify-items: center;
   gap: 40px;
   margin-bottom: 60px;
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px; /* как в макете */
 }
 
 @media (max-width: 1200px) {
