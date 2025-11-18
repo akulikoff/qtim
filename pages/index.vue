@@ -30,7 +30,7 @@ import { usePosts } from '~/composables/usePosts'
 const page = ref(1)
 const limit = 8 // макет показывает 8 статей на странице
 const { fetchAllPosts } = usePosts()
-const { data: allPosts, status, refresh, error } =  useLazyAsyncData('posts', () =>
+const { data: allPosts, status, error } = useLazyAsyncData('posts', () =>
   fetchAllPosts())
 
 const paginatedPosts = computed(() => {
