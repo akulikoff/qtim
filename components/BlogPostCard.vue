@@ -19,7 +19,11 @@ const formattedDate = computed(() => {
 <template>
   <NuxtLink :to="`/post/${post.id}`" class="post-card">
     <div class="post-image">
-      <NuxtImg :src="post.image" :alt="post.title" />
+      <NuxtImg 
+        :src="post.image" 
+        :alt="post.title"
+        loading="lazy"
+      />
     </div>
     <div class="post-content">
       <h2 class="post-title">{{ post.title }}</h2>

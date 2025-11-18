@@ -5,8 +5,8 @@
     <div v-if="status === 'pending'">Загрузка...</div>
     <div v-else-if="status === 'error'">Ошибка: {{ error }} </div>
     <section 
-    v-else
-    class="posts-grid">
+      v-if="paginatedPosts.length"
+      class="posts-grid">
       <BlogPostCard
         v-for="post in paginatedPosts"
         :key="post.id"
@@ -26,12 +26,14 @@
 </template>
 
 <script setup lang="ts">
-import { usePosts } from '~/composables/usePosts'
+import type { Post } from '~/types/post'
+
 const page = ref(1)
-const limit = 8 // макет показывает 8 статей на странице
-const { fetchAllPosts } = usePosts()
-const { data: allPosts, status, error } = useLazyAsyncData('posts', () =>
-  fetchAllPosts())
+const limit = 8
+
+const { data: allPosts, status, error } = await useFetch<Post[]>(
+  'https://6082e3545dbd2c001757abf5.mockapi.io/qtim-test-work/posts'
+)
 
 const paginatedPosts = computed(() => {
   if (!allPosts.value) return []

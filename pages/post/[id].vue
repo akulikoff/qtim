@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { usePosts } from '~/composables/usePosts'
+import type { Post } from '~/types/post'
 
 const route = useRoute()
 const id = String(route.params.id)
-const { fetchPostById } = usePosts()
-const { data: post } = await useAsyncData(`post-${id}`, () =>
-  fetchPostById(id)
+
+const { data: post } = await useAsyncData(
+  `post-${id}`,
+  () => $fetch<Post>(`https://6082e3545dbd2c001757abf5.mockapi.io/qtim-test-work/posts/${id}`)
 )
 </script>
 
@@ -17,7 +18,12 @@ const { data: post } = await useAsyncData(`post-${id}`, () =>
     </div>
 
     <div class="post-image-wrapper">
-      <NuxtImg :src="post.image" :alt="post.title" class="post-image" />
+      <NuxtImg 
+        :src="post.image" 
+        :alt="post.title" 
+        class="post-image"
+        loading="lazy"
+      />
     </div>
 
     <div class="post-content">
