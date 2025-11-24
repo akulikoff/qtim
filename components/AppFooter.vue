@@ -6,29 +6,48 @@
         <div class="footer-left">
           <p class="footer-label">Is there a project?</p>
           <h2 class="footer-title">
-            Let's work<br />
+            Let's work<br>
             together
           </h2>
-         
         </div>
 
         <!-- Правая часть -->
         <div class="footer-right">
           <div class="contact-block">
             <p class="contact-label">For all questions</p>
-            <a href="tel:+79202780068" class="contact-phone">+7 (920) 278–00–68</a>
-            <a href="mailto:qtim@agency.com" class="contact-email">qtim@agency.com</a>
+            <a
+              href="tel:+79202780068"
+              class="contact-phone"
+              >+7 (920) 278–00–68</a
+            >
+            <a
+              href="mailto:qtim@agency.com"
+              class="contact-email"
+              >qtim@agency.com</a
+            >
           </div>
 
           <div class="office-block">
             <p class="office-label">Office in Russia</p>
             <p class="office-address">
-              139 Ruben Station Lake<br />
+              139 Ruben Station Lake<br>
               Drew, NM 52678
             </p>
-            <button class="map-button" aria-label="Show on map">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/>
+            <button
+              class="map-button"
+              aria-label="Show on map"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                  fill="currentColor"
+                />
               </svg>
             </button>
           </div>
@@ -36,12 +55,24 @@
           <div class="office-block">
             <p class="office-label">Office in Dubai</p>
             <p class="office-address">
-              139 Ruben Station Lake<br />
+              139 Ruben Station Lake<br>
               Drew, NM 52678
             </p>
-            <button class="map-button" aria-label="Show on map">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/>
+            <button
+              class="map-button"
+              aria-label="Show on map"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                  fill="currentColor"
+                />
               </svg>
             </button>
           </div>
@@ -51,14 +82,38 @@
       <!-- Нижняя часть -->
       <div class="footer-bottom">
         <div class="footer-socials-bottom">
-          <a href="#" class="footer-link">Facebook</a>
-          <a href="#" class="footer-link">Instagram</a>
-          <a href="#" class="footer-link">Telegram</a>
+          <a
+            href="#"
+            class="footer-link"
+            >Facebook</a
+          >
+          <a
+            href="#"
+            class="footer-link"
+            >Instagram</a
+          >
+          <a
+            href="#"
+            class="footer-link"
+            >Telegram</a
+          >
         </div>
         <div class="footer-links">
-          <a href="#" class="footer-link">Behance</a>
-          <a href="#" class="footer-link">Linkedin</a>
-          <a href="#" class="footer-link">Privacy Policy</a>
+          <a
+            href="#"
+            class="footer-link"
+            >Behance</a
+          >
+          <a
+            href="#"
+            class="footer-link"
+            >Linkedin</a
+          >
+          <a
+            href="#"
+            class="footer-link"
+            >Privacy Policy</a
+          >
         </div>
       </div>
     </div>
@@ -70,7 +125,7 @@
 
 <style scoped>
 .app-footer {
-  background: linear-gradient(180deg, #D4B5F6 0%, #C9A8F3 100%);
+  background: linear-gradient(180deg, #d4b5f6 0%, #c9a8f3 100%);
   padding: 80px 0 0;
   color: #111111;
   font-family: 'Inter', sans-serif;
@@ -185,7 +240,7 @@
   height: 40px;
   border-radius: 50%;
   background-color: #111111;
-  color: #FFFFFF;
+  color: #ffffff;
   border: none;
   cursor: pointer;
   display: flex;
@@ -232,7 +287,7 @@
   padding-bottom: 9rem;
   border-radius: 50%;
   background-color: #111111;
-  color: #FFFFFF;
+  color: #ffffff;
   border: 4px solid rgba(255, 255, 255, 0.2);
   font-size: 28px;
   font-weight: 400;
@@ -244,8 +299,8 @@
 }
 
 .go-button:hover {
-    border: 4px solid rgba(255, 255, 255, 0.4);
-  }
+  border: 4px solid rgba(255, 255, 255, 0.4);
+}
 
 .footer-link {
   font-size: 16px;

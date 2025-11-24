@@ -4,22 +4,30 @@
       <button
         v-for="p in visiblePages"
         :key="p"
-        @click="changePage(p)"
-        :class="{ active: p === currentPage }"
         class="pagination-page-btn"
+        :class="{ active: p === currentPage }"
+        @click="changePage(p)"
       >
         {{ p }}
       </button>
     </div>
 
     <button
-      :disabled="currentPage === totalPages"
-      @click="changePage(currentPage + 1)"
       class="pagination-btn"
       aria-label="Следующая страница"
+      :disabled="currentPage === totalPages"
+      @click="changePage(currentPage + 1)"
     >
-      <svg class="arrow-icon" viewBox="0 0 24 24" width="16" height="16">
-        <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" fill="currentColor" />
+      <svg
+        class="arrow-icon"
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+      >
+        <path
+          d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"
+          fill="currentColor"
+        />
       </svg>
     </button>
   </div>
@@ -27,29 +35,29 @@
 
 <script setup lang="ts">
 const props = defineProps<{
-  currentPage: number
-  totalPages: number
-}>()
+  currentPage: number;
+  totalPages: number;
+}>();
 
 const emit = defineEmits<{
-  (e: 'page-change', page: number): void
-}>()
+  (e: 'page-change', page: number): void;
+}>();
 
 function changePage(page: number) {
   if (page >= 1 && page <= props.totalPages) {
-    emit('page-change', page)
+    emit('page-change', page);
   }
 }
 
 const visiblePages = computed(() => {
-  const delta = 2; 
-  const totalVisible = delta * 2; 
+  const delta = 2;
+  const totalVisible = delta * 2;
   if (props.totalPages <= totalVisible) {
     return Array.from({ length: props.totalPages }, (_, i) => i + 1);
   }
 
   let start = Math.max(1, props.currentPage - delta);
-  let end = Math.min(props.totalPages, start + totalVisible - 1);
+  const end = Math.min(props.totalPages, start + totalVisible - 1);
 
   if (end - start + 1 < totalVisible) {
     start = Math.max(1, end - totalVisible + 1);
@@ -71,8 +79,8 @@ const visiblePages = computed(() => {
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  border: 1px solid #E5E5E5;
-  background: #FFFFFF;
+  border: 1px solid #e5e5e5;
+  background: #ffffff;
   color: #111111;
   cursor: pointer;
   display: flex;
@@ -99,7 +107,7 @@ const visiblePages = computed(() => {
   height: 40px;
   border-radius: 8px;
   border: none;
-  background: #F3F3F3;
+  background: #f3f3f3;
   color: #111111;
   cursor: pointer;
   display: flex;
@@ -117,7 +125,7 @@ const visiblePages = computed(() => {
 }
 
 .pagination-page-btn:hover:not(.active) {
-  background-color: #F5F5F5;
+  background-color: #f5f5f5;
 }
 
 /* Адаптив */

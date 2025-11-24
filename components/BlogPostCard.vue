@@ -1,32 +1,24 @@
 <script setup lang="ts">
-import type { Post } from '~/types/post'
+import type { Post } from '~/types/post';
 
 const props = defineProps<{
-  post: Post
-}>()
-
-// Форматирование даты (mock API возвращает ISO строку)
-const formattedDate = computed(() => {
-  const date = new Date(props.post.createdAt)
-  return date.toLocaleDateString('ru-RU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  })
-})
+  post: Post;
+}>();
 </script>
 
 <template>
-  <NuxtLink :to="`/post/${post.id}`" class="post-card">
+  <NuxtLink
+    :to="`/post/${props.post.id}`"
+    class="post-card"
+  >
     <div class="post-image">
-      <NuxtImg 
-        :src="post.image" 
-        :alt="post.title"
-        loading="lazy"
-      />
+      <NuxtImg
+        :src="props.post.image"
+        :alt="props.post.title"
+      />  
     </div>
     <div class="post-content">
-      <h2 class="post-title">{{ post.title }}</h2>
+      <h2 class="post-title">{{ props.post.title }}</h2>
       <span class="post-link">Read more</span>
     </div>
   </NuxtLink>
@@ -50,7 +42,7 @@ const formattedDate = computed(() => {
   height: 280px;
   overflow: hidden;
   margin-bottom: 20px;
-  background-color: #F5F5F5;
+  background-color: #f5f5f5;
 }
 
 .post-image img {
@@ -72,13 +64,14 @@ const formattedDate = computed(() => {
   color: #111111;
   margin: 0;
   display: -webkit-box;
+  line-clamp: 3;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
 .post-link {
-  color: #C9A8F3;
+  color: #c9a8f3;
   font-size: 16px;
   font-weight: 400;
   opacity: 0;

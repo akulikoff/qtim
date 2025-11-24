@@ -1,5 +1,5 @@
-<template> 
-<NuxtLoadingIndicator />
+<template>
+  <NuxtLoadingIndicator />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>

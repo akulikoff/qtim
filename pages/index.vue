@@ -1,11 +1,11 @@
 <template>
   <div class="blog-page">
-
     <!-- Posts Grid -->
     <div v-if="status === 'pending'">Загрузка...</div>
-    <div v-else-if="status === 'error'">Ошибка: {{ error }} </div>
-    <section 
-      v-if="paginatedPosts.length"
+    <div v-else-if="status === 'error'">Ошибка: {{ error }}</div>
+
+    <section
+      v-else
       class="posts-grid">
       <BlogPostCard
         v-for="post in paginatedPosts"
@@ -15,35 +15,27 @@
     </section>
 
     <!-- Pagination -->
-     <div class="pagination">
-    <Pagination
-      :current-page="page"
-      :total-pages="totalPages"
-      @page-change="page = $event"
-    />
-  </div>
+    <div class="pagination">
+      <PostPagination
+        :current-page="page"
+        :total-pages="totalPages"
+        @page-change="page = $event"
+      />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Post } from '~/types/post'
+const page = ref(1);
+const limit = 8;
 
-const page = ref(1)
-const limit = 8
+const { data, status, error } = await useFetch('/api/posts', {
+  query: { page, limit },
+  watch: [page]
+});
 
-const { data: allPosts, status, error } = await useFetch<Post[]>(
-  'https://6082e3545dbd2c001757abf5.mockapi.io/qtim-test-work/posts'
-)
-
-const paginatedPosts = computed(() => {
-  if (!allPosts.value) return []
-  const start = (page.value - 1) * limit
-  return allPosts.value.slice(start, start + limit)
-})
-
-const totalPages = computed(() => {
-  return allPosts.value ? Math.ceil(allPosts.value.length / limit) : 0
-})
+const paginatedPosts = computed(() => data.value?.posts || []);
+const totalPages = computed(() => data.value?.totalPages || 0);
 </script>
 
 <style scoped>
@@ -94,13 +86,16 @@ const totalPages = computed(() => {
 @media (max-width: 968px) {
   .posts-grid {
     grid-template-columns: repeat(2, 1fr);
-    
   }
 }
 
 @media (max-width: 768px) {
-  .hero-title { font-size: 32px; }
-  .hero-subtitle { font-size: 18px; }
+  .hero-title {
+    font-size: 32px;
+  }
+  .hero-subtitle {
+    font-size: 18px;
+  }
   .posts-grid {
     grid-template-columns: 1fr;
     gap: 30px;

@@ -1,28 +1,31 @@
 <script setup lang="ts">
-import type { Post } from '~/types/post'
+const route = useRoute();
+const id = String(route.params.id);
 
-const route = useRoute()
-const id = String(route.params.id)
-
-const { data: post } = await useAsyncData(
-  `post-${id}`,
-  () => $fetch<Post>(`https://6082e3545dbd2c001757abf5.mockapi.io/qtim-test-work/posts/${id}`)
-)
+const { data: post } = await useFetch(`/api/posts/${id}`);
 </script>
 
 <template>
-  <div v-if="post" class="post-detail">
+  <div
+    v-if="post"
+    class="post-detail"
+  >
     <div class="post-header">
       <h1 class="post-title">{{ post.title }}</h1>
-      <p v-if="post.description" class="post-intro">{{ post.description }}</p>
+      <p
+        v-if="post.description"
+        class="post-intro"
+      >
+        {{ post.description }}
+      </p>
     </div>
 
     <div class="post-image-wrapper">
-      <NuxtImg 
-        :src="post.image" 
-        :alt="post.title" 
-        class="post-image"
+      <NuxtImg
+        :src="post.image"
+        :alt="post.title"
         loading="lazy"
+        class="post-image"
       />
     </div>
 

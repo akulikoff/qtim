@@ -1,36 +1,64 @@
 <template>
   <header class="app-header">
     <div class="container">
-      <NuxtLink to="/" class="logo">QTIM</NuxtLink>
+      <NuxtLink
+        to="/"
+        class="logo"
+        >QTIM</NuxtLink
+      >
 
       <div class="nav-and-buttons">
         <nav class="nav">
-          <span  class="nav-link">Works</span>
+          <span class="nav-link">Works</span>
           <span class="nav-link">About</span>
         </nav>
 
         <div class="header-buttons">
           <button class="lang-switch-btn">
-              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 512 512"><!-- Icon from Circle Flags by HatScripts - https://github.com/HatScripts/circle-flags/blob/gh-pages/LICENSE --><mask id="circleFlagsEn0"><circle cx="256" cy="256" r="256" fill="#fff"/></mask><g mask="url(#circleFlagsEn0)"><path fill="#eee" d="m0 0l8 22l-8 23v23l32 54l-32 54v32l32 48l-32 48v32l32 54l-32 54v68l22-8l23 8h23l54-32l54 32h32l48-32l48 32h32l54-32l54 32h68l-8-22l8-23v-23l-32-54l32-54v-32l-32-48l32-48v-32l-32-54l32-54V0l-22 8l-23-8h-23l-54 32l-54-32h-32l-48 32l-48-32h-32l-54 32L68 0z"/><path fill="#0052b4" d="M336 0v108L444 0Zm176 68L404 176h108zM0 176h108L0 68ZM68 0l108 108V0Zm108 512V404L68 512ZM0 444l108-108H0Zm512-108H404l108 108Zm-68 176L336 404v108z"/><path fill="#d80027" d="M0 0v45l131 131h45zm208 0v208H0v96h208v208h96V304h208v-96H304V0zm259 0L336 131v45L512 0zM176 336L0 512h45l131-131zm160 0l176 176v-45L381 336z"/></g></svg>
-            
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 512 512"
+            >
+              <!-- Icon from Circle Flags by HatScripts - https://github.com/HatScripts/circle-flags/blob/gh-pages/LICENSE -->
+              <mask id="circleFlagsEn0">
+                <circle
+                  cx="256"
+                  cy="256"
+                  r="256"
+                  fill="#fff"
+                />
+              </mask>
+              <g mask="url(#circleFlagsEn0)">
+                <path
+                  fill="#eee"
+                  d="m0 0l8 22l-8 23v23l32 54l-32 54v32l32 48l-32 48v32l32 54l-32 54v68l22-8l23 8h23l54-32l54 32h32l48-32l48 32h32l54-32l54 32h68l-8-22l8-23v-23l-32-54l32-54v-32l-32-48l32-48v-32l-32-54l32-54V0l-22 8l-23-8h-23l-54 32l-54-32h-32l-48 32l-48-32h-32l-54 32L68 0z"
+                />
+                <path
+                  fill="#0052b4"
+                  d="M336 0v108L444 0Zm176 68L404 176h108zM0 176h108L0 68ZM68 0l108 108V0Zm108 512V404L68 512ZM0 444l108-108H0Zm512-108H404l108 108Zm-68 176L336 404v108z"
+                />
+                <path
+                  fill="#d80027"
+                  d="M0 0v45l131 131h45zm208 0v208H0v96h208v208h96V304h208v-96H304V0zm259 0L336 131v45L512 0zM176 336L0 512h45l131-131zm160 0l176 176v-45L381 336z"
+                />
+              </g>
+            </svg>
           </button>
 
-          <button class="cta-button">
-            Let's work
-          </button>
+          <button class="cta-button">Let's work</button>
         </div>
       </div>
     </div>
   </header>
 </template>
-<script setup lang="ts">
-
-</script>
+<script setup lang="ts"></script>
 <style scoped>
 .app-header {
   padding: 24px 0;
-  border-bottom: 1px solid #E5E5E5;
-  background-color: #FFFFFF;
+  border-bottom: 1px solid #e5e5e5;
+  background-color: #ffffff;
 }
 
 .container {
@@ -81,8 +109,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #F0F0F0; /* или другой фон по макету */
-  border: 1px solid #E5E5E5;
+  background-color: #f0f0f0; /* или другой фон по макету */
+  border: 1px solid #e5e5e5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,7 +120,7 @@
 }
 
 .lang-switch-btn:hover {
-  background-color: #E5E5E5;
+  background-color: #e5e5e5;
 }
 
 .cta-button {

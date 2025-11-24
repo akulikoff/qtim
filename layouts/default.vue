@@ -1,13 +1,12 @@
 <template>
   <div class="layout">
-<AppHeader />
-    
+    <AppHeader />
 
     <main class="main">
       <slot />
     </main>
 
-<AppFooter />
+    <AppFooter />
   </div>
 </template>
 
@@ -26,7 +25,7 @@
 
 .header {
   padding: 20px 0;
-  border-bottom: 1px solid #E5E5E5;
+  border-bottom: 1px solid #e5e5e5;
 }
 
 .header .container {
@@ -55,7 +54,7 @@
 
 .footer {
   padding: 30px 0;
-  border-top: 1px solid #E5E5E5;
+  border-top: 1px solid #e5e5e5;
   color: #111;
 }
 
